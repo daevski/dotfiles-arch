@@ -63,6 +63,10 @@
         "on-click": "~/.config/waybar/scripts/audio-select.sh",
         "on-click-right": "~/.config/waybar/scripts/audio-input-select.sh"
     },
+    "dwl/window": {
+        "format": "layout [ {layout} ]",
+        "rotate": 0
+    },
     "tray": {
         "spacing": 4
     },
