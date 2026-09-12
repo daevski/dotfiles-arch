@@ -84,6 +84,7 @@ Dropbox/
 .dotnet
 .electron-gyp/
 .ghcp-appmod/
+.gitconfig
 .gnupg/
 .guard/
 .icons
@@ -131,6 +132,7 @@ wallpaper.jpg
 .ubuntu24.04--2.draft.txt
 .zcompdump
 .zsh_history
+.zshrc.d/
 
 .config/GIMP/
 .config/create-next-app-nodejs/
