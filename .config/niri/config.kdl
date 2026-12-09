@@ -779,3 +779,8 @@ binds {
 }
 
 spawn-at-startup "/home/david/.local/bin/fm-attach"
+
+// Let apps like Firefox take focus when a link is opened from another app
+debug {
+    honor-xdg-activation-with-invalid-serial
+}
