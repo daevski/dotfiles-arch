@@ -29,6 +29,8 @@ image/png=imv-dir.desktop
 image/jpeg=imv-dir.desktop
 application/pdf=firefox.desktop
 x-scheme-handler/msteams=teams-for-linux.desktop
+x-scheme-handler/grokbot=grok-bot.desktop
+x-scheme-handler/sand=grok-bot.desktop
 
 [Added Associations]
 application/x-shellscript=code.desktop;
@@ -57,3 +59,5 @@ application/x-extension-xht=firefox.desktop;
 image/png=imv-dir.desktop;imv.desktop;
 application/pdf=firefox.desktop;
 x-scheme-handler/msteams=teams-for-linux.desktop;
+x-scheme-handler/grokbot=grok-bot.desktop;
+x-scheme-handler/sand=grok-bot.desktop;
