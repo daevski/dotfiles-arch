@@ -324,9 +324,6 @@ spawn-at-startup "mako"
 spawn-at-startup "synology-drive" "autostart"
 spawn-at-startup "discord" "--start-minimized"
 spawn-at-startup "teams-for-linux" "--minimized"
-// Follow-me: keep a persistent xpra attach to starchild (single-instance,
-// waits for Xwayland). hypridle drops/reclaims it based on presence.
-spawn-at-startup "starchild-autoattach"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
@@ -549,7 +546,6 @@ window-rule {
 }
 
 binds {
-    Mod+A { spawn "/home/david/.local/bin/fm-apps"; }
     // ===== KEYBINDING PHILOSOPHY =====
     // Mod          = Focus (fluid navigation across windows/workspaces/monitors)
     // Mod+Shift    = Move (fluid movement across windows/workspaces/monitors)
@@ -777,8 +773,6 @@ binds {
     // moving the mouse or pressing any other key.
     Mod+Shift+P { power-off-monitors; }
 }
-
-spawn-at-startup "/home/david/.local/bin/fm-attach"
 
 // Let apps like Firefox take focus when a link is opened from another app
 debug {

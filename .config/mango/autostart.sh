@@ -39,6 +39,3 @@ synology-drive autostart &
 discord --start-minimized &
 teams-for-linux --minimized --ozone-platform=wayland &
 
-# Follow-me: persistent xpra attach to starchild (single-instance, waits for
-# Xwayland; hypridle drops/reclaims it based on presence)
-starchild-autoattach &
