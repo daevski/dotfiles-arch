@@ -37,6 +37,7 @@
 .config/gitmon/
 .config/goa-*
 .config/google-chrome*
+.config/Grok Bot/
 .config/go/
 .config/ibus
 .config/kdiff3rc
@@ -88,6 +89,8 @@ Dropbox/
 .ghcp-appmod/
 .gitconfig
 .gnupg/
+.grok/
+.grokbot/
 .guard/
 .icons
 .jfrog/
@@ -115,6 +118,8 @@ Dropbox/
 .zoom/
 *.bak*
 *.swp
+ndk
+ndk-windows-amd64.exe
 nohup.out
 code/
 Desktop
