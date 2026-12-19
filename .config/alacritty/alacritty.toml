@@ -6,7 +6,7 @@ size = 11.0
 
 [general]
 import = [
-    "~/.config/alacritty/tokyonight.toml"
+    "~/.config/alacritty/srcery.toml"
 ]
 
 
