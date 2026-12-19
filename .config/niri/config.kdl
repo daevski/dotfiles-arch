@@ -324,6 +324,7 @@ spawn-at-startup "mako"
 spawn-at-startup "synology-drive" "autostart"
 spawn-at-startup "discord" "--start-minimized"
 spawn-at-startup "teams-for-linux" "--minimized"
+spawn-at-startup "grok-bot"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
