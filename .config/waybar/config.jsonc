@@ -9,13 +9,14 @@
     "modules-left": [
         "custom/power",
         "cpu",
-        "memory"
+        "memory",
+        "custom/config-sync"
     ],
     "modules-center": [
-        "clock",
-        "custom/updates"
+        "clock"
     ],
     "modules-right": [
+        "custom/updates",
         "custom/window-name",
         "battery",
         "wireplumber",
@@ -68,13 +69,16 @@
         "rotate": 0
     },
     "tray": {
-        "spacing": 4
+        "spacing": 4,
+        "ignore-list": ["Grok Bot_status_icon_1"]
     },
     "custom/network": {
         "exec": "~/.config/waybar/scripts/network.sh",
         "return-type": "json",
         "interval": 5,
-        "on-click-right": "nm-connection-editor"
+        "signal": 9,
+        "on-click": "~/.config/waybar/scripts/wifi-select.sh",
+        "on-click-right": "alacritty --title nmtui -e nmtui"
     },
     "custom/updates": {
         "exec": "~/.config/waybar/scripts/updates.sh",
@@ -84,6 +88,14 @@
         "tooltip": true,
         "tooltip-format": "Pending package updates",
         "on-click": "~/.config/waybar/scripts/update-packages.sh",
+        "hide-empty-text": true
+    },
+    "custom/config-sync": {
+        "exec": "~/.config/waybar/scripts/config-sync.sh",
+        "return-type": "json",
+        "interval": 60,
+        "signal": 10,
+        "on-click": "~/.config/waybar/scripts/config-sync.sh --fetch; pkill -SIGRTMIN+10 waybar",
         "hide-empty-text": true
     },
     "custom/power": {
