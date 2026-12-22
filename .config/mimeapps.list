@@ -59,5 +59,3 @@ application/x-extension-xht=firefox.desktop;
 image/png=imv-dir.desktop;imv.desktop;
 application/pdf=firefox.desktop;
 x-scheme-handler/msteams=teams-for-linux.desktop;
-x-scheme-handler/grokbot=grok-bot.desktop;
-x-scheme-handler/sand=grok-bot.desktop;

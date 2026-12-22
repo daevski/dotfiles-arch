@@ -11,7 +11,7 @@ padding=12
 margin=10
 
 # Layout
-width=350
+width=550
 height=150
 max-visible=3
 default-timeout=5000
