@@ -10,7 +10,8 @@
         "custom/power",
         "cpu",
         "memory",
-        "custom/updates"
+        "custom/updates",
+        "custom/config-sync"
     ],
     "modules-center": [
         "clock"
@@ -99,5 +100,13 @@
         "return-type": "json",
         "max-length": 60,
         "tooltip": true
+    },
+    "custom/config-sync": {
+        "exec": "~/.config/waybar/scripts/config-sync.sh",
+        "return-type": "json",
+        "interval": 60,
+        "signal": 10,
+        "on-click": "~/.config/waybar/scripts/config-sync.sh --fetch; pkill -SIGRTMIN+10 waybar",
+        "hide-empty-text": true
     }
 }
