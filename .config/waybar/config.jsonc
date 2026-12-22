@@ -12,10 +12,10 @@
         "memory"
     ],
     "modules-center": [
+        "custom/updates",
         "clock"
     ],
     "modules-right": [
-        "custom/updates",
         "custom/window-name",
         "battery",
         "wireplumber",
