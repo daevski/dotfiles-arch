@@ -53,7 +53,14 @@
 }
 
 #memory {
-    margin-right: 4px;
+    margin-right: 16px;
+}
+
+/* ── Left: pkgs + config-sync (joined pill) ──────────────────────── */
+
+#custom-updates,
+#custom-config-sync {
+    margin: 1px 0 0;
 }
 
 /* ── Center: clock ───────────────────────────────────────────────── */
@@ -62,26 +69,22 @@
     padding: 1px 18px 2px 18px;
 }
 
-/* ── Right: window, volume, network, battery ─────────────────────── */
+/* ── Right: window, then joined bat + vol + wifi + tray pill ─────── */
 
 #custom-window-name {
     font-style: italic;
     color: rgba(255, 255, 255, 0.75);
-    margin-right: 4px;
+    margin-right: 16px;
 }
 
-#wireplumber {
-    margin-left: 4px;
-    margin-right: 4px;
+#battery,
+#wireplumber,
+#custom-network,
+#tray {
+    margin: 1px 0 0;
 }
-
-#custom-network {
-    margin-left: 4px;
-}
-
-/* ── Tray ────────────────────────────────────────────────────────── */
 
 #tray {
     padding: 0px 6px 2px;
-    margin: 1px 8px 0 4px;
+    margin-right: 8px;
 }
