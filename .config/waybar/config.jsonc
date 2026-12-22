@@ -98,7 +98,6 @@
     "custom/window-name": {
         "exec": "~/.config/waybar/scripts/niri-window.sh",
         "return-type": "json",
-        "max-length": 60,
         "tooltip": true
     },
     "custom/config-sync": {
