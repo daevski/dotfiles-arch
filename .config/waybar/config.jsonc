@@ -9,10 +9,10 @@
     "modules-left": [
         "custom/power",
         "cpu",
-        "memory"
+        "memory",
+        "custom/updates"
     ],
     "modules-center": [
-        "custom/updates",
         "clock"
     ],
     "modules-right": [
