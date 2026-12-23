@@ -4,12 +4,12 @@
 * {
   selected-active-foreground:  @background;
   lightfg:                     @cyan;
-  separatorcolor:              @lime;
+  separatorcolor:              @lavender;
   urgent-foreground:           @red;
   alternate-urgent-background: @lightbg;
   lightbg:                     @mantle;
   background-color:            transparent;
-  border-color:                @lime;
+  border-color:                @lavender;
   normal-background:           transparent;
   selected-urgent-background:  @red;
   alternate-active-background: @lightbg;
@@ -17,9 +17,9 @@
   alternate-normal-foreground: @foreground;
   urgent-background:           @background;
   selected-normal-foreground:  @background;
-  active-foreground:           @lime;
+  active-foreground:           @lavender;
   background:                  @base;
-  selected-active-background:  @lime;
+  selected-active-background:  @lavender;
   active-background:           @background;
   selected-normal-background:  @cyan;
   alternate-normal-background: rgba(22, 27, 34, 0.5);
@@ -27,7 +27,7 @@
   selected-urgent-foreground:  @background;
   normal-foreground:           @foreground;
   alternate-urgent-foreground: @red;
-  alternate-active-foreground: @lime;
+  alternate-active-foreground: @lavender;
 }
 
 element {
