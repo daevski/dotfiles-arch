@@ -4,7 +4,7 @@ Goal: Create a consistent "Neon Flow" custom theme across all desktop components
 
 ## Theme Philosophy
 
-**Neon Flow** is a custom theme built around vibrant lime-cyan gradient (#c7ff7f → #80c8ff) with:
+**Neon Flow** is a custom theme built around a vibrant purple-cyan gradient (#bc8cff → #80c8ff) with:
 
 - High contrast, vibrant accent colors
 - Dark blue-gray backgrounds for comfort
@@ -18,13 +18,12 @@ Full palette documented in [custom-theme-palette.md](custom-theme-palette.md)
 ### ✅ Already Themed (Neon Flow)
 
 - **Mako (Notifications)**: Custom Neon Flow theme with electric blue borders
-- **Rofi (App Launcher)**: Custom theme with lime selection and cyan accents
-- **Niri Focus Ring**: Lime-to-cyan gradient (the theme's signature!)
+- **Rofi (App Launcher)**: Custom theme with purple borders/active and cyan selection
+- **Niri Focus Ring**: Purple-to-cyan gradient (the theme's signature)
+- **Waybar (Status Bar)**: Per-group underlines (cyan cpu/mem, lime pkgs/config, purple window-name and tray)
 - **GTK Apps (Thunar, etc.)**: Using Adwaita-dark (functional dark mode)
 
 ### ❌ Not Themed (Default/Basic Styling)
-
-- **Waybar (Status Bar)**: Basic black/white theme, highly visible, HIGH IMPACT
 - **Alacritty (Terminal)**: Still using Catppuccin Macchiato (inconsistent), MEDIUM IMPACT
 - **Hyprlock (Screen Locker)**: Using Catppuccin Frappé colors (inconsistent), MEDIUM IMPACT
 - **Niri Window Borders**: Currently disabled, could enable with Neon Flow colors, MEDIUM IMPACT
@@ -33,15 +32,15 @@ Full palette documented in [custom-theme-palette.md](custom-theme-palette.md)
 
 ## Components Breakdown
 
-### 1. Waybar (Status Bar) - HIGH IMPACT
+### 1. Waybar (Status Bar) - ✅ THEMED
 
 **Why**: Visible 100% of the time at top of screen
-**Current**: Basic black background, white text
+**Current**: Dark translucent bar with 2px per-group underlines
 **Files**:
 
 - `~/.config/waybar/style.css` (styling)
 - `~/.config/waybar/config.jsonc` (configuration)
-**What to theme**: Background, text colors, module backgrounds, accent colors
+**What to theme**: Already themed - cyan cpu/mem, lime pkgs/config, purple window-name and tray
 **Reload**: `pkill -SIGUSR2 waybar`
 
 ### 2. Mako (Notification Daemon) - ✅ THEMED
@@ -57,23 +56,23 @@ Full palette documented in [custom-theme-palette.md](custom-theme-palette.md)
 ### 3. Rofi (Application Launcher) - ✅ THEMED
 
 **Why**: Used every time you launch apps (Mod+R)
-**Current**: Neon Flow theme with lime selection highlights
+**Current**: Neon Flow theme with purple borders/active and cyan selection
 **Files**:
 
 - `~/.config/rofi/config.rasi` (themed with Neon Flow)
 - `~/.config/rofi/neon-flow.rasi` (color palette)
-**What to theme**: Already themed - dark background, bright text, vibrant lime (#c7ff7f) selection, cyan borders
+**What to theme**: Already themed - dark background, bright text, purple (#bc8cff) borders and active, cyan selection
 **Reload**: Automatic on next launch
 
 ### 4. Niri Focus Ring & Borders - ✅ THEMED
 
 **Why**: Visual indicator for active window - THE SIGNATURE ELEMENT!
-**Current**: Lime-to-cyan gradient (#c7ff7f → #80c8ff) - this is the theme's foundation!
+**Current**: Purple-to-cyan gradient (#bc8cff → #80c8ff) - this is the theme's foundation
 **Files**:
 
 - `~/.config/niri/config.kdl` (lines 170-226 for focus-ring and border)
 **What to theme**: Already themed - the iconic gradient that defines Neon Flow
-**Reload**: `niri msg action reload-config` (doesn't restart apps, safe to use)
+**Reload**: `niri msg action load-config-file` (doesn't restart apps, safe to use)
 
 ### 5. GTK Theme - LOW IMPACT
 
@@ -131,18 +130,18 @@ Text Primary:       #e6edf3  (bright white-blue)
 Text Secondary:     #7d8590  (dimmed text)
 Text Muted:         #484f58  (very subtle text)
 
-# Core Accent Gradient (Theme Signature!)
-Lime Green:         #c7ff7f  (vibrant lime)
+# Core Accent Gradient (Theme Signature)
+Purple:             #bc8cff  (focus ring start)
 Cyan:               #80c8ff  (bright cyan)
 
 # Extended Accent Colors
+Lime Green:         #c7ff7f  (secondary accent, waybar pkgs/config)
 Electric Blue:      #58a6ff  (vibrant blue - links, info)
 Bright Green:       #7ee787  (success, positive)
 Neon Yellow:        #f0e68c  (warnings, highlights)
 Vibrant Orange:     #ff9f68  (moderate warnings)
 Hot Pink:           #ff6ec7  (magenta, special)
 Bright Red:         #ff7b72  (errors, critical)
-Purple:             #bc8cff  (special states)
 Teal:               #56d4dd  (alternative accent)
 ```
 
@@ -150,12 +149,12 @@ Teal:               #56d4dd  (alternative accent)
 
 **Already completed:**
 
-1. ✅ **Niri focus ring** - The signature gradient that started it all!
+1. ✅ **Niri focus ring** - Purple-to-cyan signature gradient
 2. ✅ **Mako** - Notifications themed with electric blue borders
-3. ✅ **Rofi** - App launcher themed with lime selection highlights
+3. ✅ **Rofi** - App launcher themed with purple borders/active and cyan selection
+4. ✅ **Waybar** - Per-group underlines (cyan / lime / purple)
 
 **Next steps for full Neon Flow theme:**
-4. **Waybar** - Most visible, biggest impact (user previously tried but reverted)
 5. **Alacritty** - Update from Catppuccin Macchiato for consistency
 6. **Hyprlock** - Update from Catppuccin Frappé for consistency
 7. **GTK theme** - Optional, Adwaita-dark is fine for now
@@ -167,4 +166,4 @@ Teal:               #56d4dd  (alternative accent)
 - Changes are easily reversible via git
 - Most components reload without restarting the session
 - **Theme philosophy**: Vibrant, energetic, high-contrast - more saturated than Catppuccin, less extreme than pure cyberpunk
-- The lime-cyan gradient (#c7ff7f → #80c8ff) is the theme's signature element
+- The purple-cyan gradient (#bc8cff → #80c8ff) is the theme's signature element

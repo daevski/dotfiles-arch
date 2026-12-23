@@ -1,6 +1,6 @@
 # Custom Vibrant Theme - "Neon Flow"
 
-Built around your existing Niri focus ring gradient: lime-green (#c7ff7f) to cyan-blue (#80c8ff)
+Built around the Niri focus ring gradient: purple (#bc8cff) to cyan-blue (#80c8ff)
 
 ## Core Philosophy
 - High contrast, vibrant accent colors
@@ -31,19 +31,19 @@ Text Muted:             #484f58  (very subtle text)
 
 ### Your Core Gradient
 ```
-Lime Green:             #c7ff7f  (your existing bright lime)
-Cyan:                   #80c8ff  (your existing bright cyan)
+Purple:                 #bc8cff  (focus ring start)
+Cyan:                   #80c8ff  (focus ring end)
 ```
 
 ### Extended Palette (matching the energy)
 ```
+Lime Green:             #c7ff7f  (secondary accent, waybar pkgs/config)
 Electric Blue:          #58a6ff  (vibrant blue - links, info)
 Bright Green:           #7ee787  (success, positive)
 Neon Yellow:            #f0e68c  (warnings, highlights)
 Vibrant Orange:         #ff9f68  (moderate warnings)
 Hot Pink:               #ff6ec7  (magenta, special)
 Bright Red:             #ff7b72  (errors, critical)
-Purple:                 #bc8cff  (special states)
 Teal:                   #56d4dd  (alternative accent)
 ```
 
@@ -59,8 +59,8 @@ Info:                   #58a6ff  (electric blue)
 
 ### UI Element Colors
 ```
-Focus/Active:           #80c8ff  (your cyan)
-Hover:                  #c7ff7f  (your lime)
+Focus/Active:           #bc8cff → #80c8ff  (purple-to-cyan ring)
+Hover:                  #c7ff7f  (lime)
 Selection Background:   #58a6ff  (electric blue)
 Selection Text:         #0d1117  (dark background on selection)
 Link:                   #58a6ff  (electric blue)
@@ -94,8 +94,8 @@ Bright White:           #ffffff
 ### Waybar
 - Background: #161b22 (dark)
 - Text: #e6edf3 (bright white-blue)
-- Modules: Individual bright accent colors
-- Border accent: #80c8ff (cyan)
+- Underlines by pill: cyan cpu/mem, lime pkgs/config, purple window-name and tray
+- Default module underline: #80c8ff (cyan)
 
 ### Mako Notifications
 - Background: #161b22 (dark)
@@ -106,17 +106,17 @@ Bright White:           #ffffff
 ### Rofi
 - Background: #0d1117 (darkest)
 - Text: #e6edf3 (bright white-blue)
-- Selection: #58a6ff (electric blue background)
-- Active: #80c8ff (cyan)
+- Selection: #80c8ff (cyan background)
+- Border / active: #bc8cff (purple)
 
 ### Niri Focus Ring
-- Active gradient: #c7ff7f to #80c8ff (keep your existing!)
+- Active gradient: #bc8cff to #80c8ff
 - Inactive: #484f58 to #6e7681 (subtle gray)
 
 ## Inspiration Sources
 This palette draws from:
 - GitHub Dark Dimmed theme (base colors)
-- Your existing lime-cyan gradient (core accent)
+- Your existing purple-cyan gradient (core accent)
 - Cyberpunk aesthetics (vibrancy)
 - Modern developer tools (Discord, VS Code Dark+)
 
@@ -130,7 +130,7 @@ This palette draws from:
 
 **vs Dracula:**
 - Similar vibrancy
-- Cooler tones (blue-cyan vs purple-pink)
+- Cooler tones (purple-cyan vs purple-pink)
 - Darker base backgrounds
 
 **vs Nord:**
