@@ -6,7 +6,7 @@ errors=()
 _is_systemd() { [ "$(ps -o comm= -p 1 2>/dev/null)" = "systemd" ]; }
 
 # Check 1: Active disk-backed swap (partition or swapfile, excluding zram)
-if ! swapon --noheadings --raw --output=NAME 2>/dev/null | grep -vq '^/dev/zram'; then
+if ! swapon --show=NAME --noheadings --raw 2>/dev/null | grep -vq '^/dev/zram'; then
     errors+=("No active disk-backed swap (partition or swapfile)")
 fi
 

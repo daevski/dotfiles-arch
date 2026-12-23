@@ -4,25 +4,24 @@
 
 This is a personal dotfiles repository containing configuration files for a Linux system (Arch Linux, rolling release). The repository uses Git for version control and tracks window manager configurations, system settings, and shell configurations.
 
+David is standardizing on **Arch + systemd + Niri** for personal machines. The laptop is already on that stack (installed 2026-12-21). The desktop is still Artix/OpenRC until it is wiped and follows [[arch-install]]. Artix and NixOS are not the current target.
+
 ## Window Managers in Use
 
-David actually runs two of these day to day:
+**Niri** is the daily-driver tiling compositor (scrollable workspaces), picked at Lemurs.
 
-- **Niri** - Primary, daily-driver tiling compositor with scrollable workspaces
-- **Mango** - dwm-like wlroots compositor (mangowm/mango) currently being trialed, selected at the login screen (lemurs) instead of Niri
-
-Hyprland and Sway configs also exist in this repo but are **not actively run** as window managers — don't assume either is the active compositor. Several Hyprland-ecosystem tools (`hypridle`, `hyprlock`, `hyprctl`, `hyprpaper`) are used as standalone utilities regardless of which compositor is actually running, which is why Hyprland config/tooling shows up even though the Hyprland compositor itself isn't in use.
+Mango configs may still exist in this repo from an earlier trial. Mango is not preferred and is not installed. Hyprland and Sway configs also exist and are not run. Several Hyprland-ecosystem tools (`hypridle`, `hyprlock`) are used as standalone utilities with Niri.
 
 ### Key Configuration Locations
 
 - Niri: [.config/niri/config.kdl](.config/niri/config.kdl)
-- Mango: [.config/mango/config.conf](.config/mango/config.conf), autostart in [.config/mango/autostart.sh](.config/mango/autostart.sh)
-- Hyprland (not actively run): [.config/hypr/hyprland.conf](.config/hypr/hyprland.conf)
-- Sway (not actively run): [.config/sway/config](.config/sway/config)
+- Hyprland idle/lock (standalone): [.config/hypr/hypridle.conf](.config/hypr/hypridle.conf), [.config/hypr/hyprlock.conf](.config/hypr/hyprlock.conf)
+- Hyprland compositor and Sway configs may still exist in the repo and are not run
+- Mango configs may still exist in the repo and are not run
 
 ### Init System Note
 
-This system does not run systemd as PID 1 (login is via **lemurs**, a non-PAM/non-systemd greeter). Services that would normally be socket-activated or systemd-managed (PipeWire, WirePlumber, ssh-agent, hypridle) are instead started directly from each compositor's autostart (`exec-once` in Hyprland/Niri, `autostart.sh` for Mango). `systemctl --user` is not available — to restart a user-level daemon like hypridle, kill the process and relaunch it directly (e.g. `pkill -x hypridle && hypridle &`).
+PID 1 is **systemd**. Login is **lemurs** (`display-manager.service` → `lemurs.service`). PipeWire, WirePlumber, ssh-agent, and hypridle are systemd user units, not Niri spawn lines. Restart a user daemon with `systemctl --user restart <unit>` (for example `systemctl --user restart hypridle.service`). `systemctl --user` is available.
 
 ## Important Context and Patterns
 
@@ -49,32 +48,30 @@ This system does not run systemd as PID 1 (login is via **lemurs**, a non-PAM/no
 
 ### Display Setup
 
-- Dual monitor configuration
-- Using CapsLock as an additional Super/Mod key (configured via xkb options: `caps:super`)
+- Desktop: dual monitors. Laptop: built-in panel.
+- CapsLock is an extra Super/Mod key (`xkb` option `caps:super` in Niri).
 
 ### Common Components
 
 - **Terminal**: Alacritty
 - **Launcher**: rofi
 - **Bar**: waybar
-- **Screen Lock**: hyprlock (works across all WMs)
-- **Idle Management**: hypridle (compositor-agnostic, enabled as systemd user service)
+- **Screen Lock**: hyprlock
+- **Idle Management**: hypridle (user service)
 - **Clipboard**: copyq
 - **File Manager**: thunar
 - **Wallpaper**: swaybg
 - **Color Temperature**: wlsunset
-- **Greeter**: greetd with gtkgreet
+- **Greeter**: lemurs
 
-### Idle and Lock Management
+## Idle and Lock Management
 
-- **hypridle** detects and supports Hyprland, Niri, Sway, or Mango at runtime, even though only Niri and Mango are actually used day to day (see Window Managers in Use above)
 - Config location: [.config/hypr/hypridle.conf](.config/hypr/hypridle.conf)
-- Uses compositor-agnostic commands that detect the *running* compositor via `pgrep -x <name>` (not `command -v <binary>` — with all WMs installed side by side, checking for an installed binary picks the wrong branch whenever that binary belongs to a WM that isn't actually running)
-- DPMS (monitor on/off) command per compositor: Hyprland → `hyprctl dispatch dpms`, Niri → `niri msg action power-on/off-monitors`, Sway → `swaymsg "output * dpms on/off"`, Mango → `wlopm --on/--off "*"` (Mango has no built-in IPC for this; `wlopm` is a small standalone tool using the `zwlr_output_power_manager_v1` protocol, which Mango implements)
-- Started directly from each compositor's autostart, not systemd (see Init System Note above) — restart with `pkill -x hypridle && hypridle &`
-- Timeouts: Lock after 5 minutes idle, monitor off after 10 minutes
-- **Known behavior**: When running in Niri (not Hyprland), hypridle logs warnings about missing `hyprland-lock-notify-v1` protocol and `org.freedesktop.ScreenSaver` interface conflicts. These are non-fatal - the core idle detection and timeouts still work correctly.
-- Uses `loginctl lock-session` which triggers hyprlock regardless of compositor
+- hypridle detects the running compositor with `pgrep -x <name>` (not `command -v`)
+- Niri monitor power: `niri msg action power-on-monitors` / `power-off-monitors`
+- User service: `systemctl --user restart hypridle.service`
+- Timeouts: lock after 5 minutes idle, monitors off after 10 minutes
+- `loginctl lock-session` runs hyprlock
 
 ## Task Management Approach
 
@@ -87,6 +84,7 @@ The repository includes [dotfiles.todo.md](dotfiles.todo.md) to track pending co
 ## Git Workflow
 
 - Main branch: `main`
+- Remote: `git@daevski:daevski/dotfiles-arch.git`
 - Commit style: Descriptive messages focusing on the "why" rather than the "what"
 - Include context about the specific window manager or component being modified
 - Example: "Niri: Fix VS Code window rule to use correct App ID case"
@@ -105,12 +103,13 @@ The repository includes [dotfiles.todo.md](dotfiles.todo.md) to track pending co
 Most tasks involve config-only changes captured by git. Changes typically require:
 - Reloading the compositor config
 - Sometimes a re-login for display manager changes
-- Restarting services for idle/lock managers
+- Restarting user services for idle/lock/audio
 
 ## Notes for Future Sessions
 
 - Always check App IDs before creating window rules
-- Niri uses KDL format, Hyprland/Sway/Mango use different config syntaxes
+- Niri uses KDL format
 - Focus-follows-mouse is enabled in Niri
-- Four WM configs exist in this repo, but only Niri (daily driver) and Mango (being trialed) are actually run — check which one is active (e.g. `pgrep -x niri` / `pgrep -x mango`) rather than assuming from installed configs or binaries
+- Check which compositor is active with `pgrep -x niri` rather than assuming from leftover configs
 - Todo items should be removed when complete, not accumulated
+- Optional programs are modules in the Obsidian note `arch-modules.md`; the on-machine record is `/var/lib/arch-install/manifest`
