@@ -11,7 +11,7 @@ _is_systemd() { [ "$(ps -o comm= -p 1 2>/dev/null)" = "systemd" ]; }
 # which triggers a full clean shutdown with session save. Then wait only for
 # those specific window-owning processes to exit before issuing the
 # reboot/poweroff. Compositor is picked from whichever IPC env var is set
-# (niri and mango can each be running, never both).
+# (Niri).
 _close_all_windows() {
     if [ -n "$NIRI_SOCKET" ]; then
         local window_json
@@ -20,13 +20,6 @@ _close_all_windows() {
             niri msg action close-window --id "$wid" 2>/dev/null
         done
         echo "$window_json" | jq -r '.[].pid' 2>/dev/null
-    elif [ -n "$MANGO_INSTANCE_SIGNATURE" ]; then
-        local client_json
-        client_json=$(mmsg get all-clients 2>/dev/null)
-        echo "$client_json" | jq -r '.clients[].id' 2>/dev/null | while IFS= read -r cid; do
-            mmsg dispatch killclient client,"$cid" 2>/dev/null
-        done
-        echo "$client_json" | jq -r '.clients[].pid' 2>/dev/null
     fi
 }
 

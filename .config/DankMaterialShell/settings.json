@@ -17,9 +17,6 @@
       "hideOnKeyPress": false,
       "hideOnTouch": false,
       "inactiveTimeout": 0
-    },
-    "mango": {
-      "cursorHideTimeout": 0
     }
   },
   "fontFamily": "Syne",

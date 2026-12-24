@@ -10,14 +10,13 @@ David is standardizing on **Arch + systemd + Niri** for personal machines. The l
 
 **Niri** is the daily-driver tiling compositor (scrollable workspaces), picked at Lemurs.
 
-Mango configs may still exist in this repo from an earlier trial. Mango is not preferred and is not installed. Hyprland and Sway configs also exist and are not run. Several Hyprland-ecosystem tools (`hypridle`, `hyprlock`) are used as standalone utilities with Niri.
+Hyprland and Sway configs also exist and are not run. Several Hyprland-ecosystem tools (`hypridle`, `hyprlock`) are used as standalone utilities with Niri.
 
 ### Key Configuration Locations
 
 - Niri: [.config/niri/config.kdl](.config/niri/config.kdl)
 - Hyprland idle/lock (standalone): [.config/hypr/hypridle.conf](.config/hypr/hypridle.conf), [.config/hypr/hyprlock.conf](.config/hypr/hyprlock.conf)
 - Hyprland compositor and Sway configs may still exist in the repo and are not run
-- Mango configs may still exist in the repo and are not run
 
 ### Init System Note
 
