@@ -161,6 +161,16 @@ resume-diag-*.txt
 resume-diag.sh
 trust-home.sh
 
+# private work / machine files (kept in daevski/dotfiles-work or local only)
+.Xauthority
+.gitconfig-*
+.zshrc.d/work-rdp.zsh
+.zshrc.d/claude-work.zsh
+.config/systemd/user/work-*.service
+.config/scripts/mount-hermes-code.sh
+.local/bin/work-rdp-run
+.local/share/applications/chromium-waypipe.desktop
+
 # allow specific files
 
 !.config/qBittorrent/qBittorrent.conf
