@@ -38,6 +38,7 @@
 #clock,
 #custom-updates,
 #custom-config-sync,
+#custom-proj-sync,
 #custom-window-name,
 #battery,
 #wireplumber,
@@ -79,10 +80,11 @@
     color: alpha(@nf-text, 0.5);
 }
 
-/* ── Left: pkgs + config-sync (joined pill, lime) ────────────────── */
+/* ── Left: pkgs + config-sync + proj-sync (joined pill, lime) ────── */
 
 #custom-updates,
-#custom-config-sync {
+#custom-config-sync,
+#custom-proj-sync {
     margin: 1px 0 0;
     border-bottom-color: alpha(@nf-lime, 0.45);
 }
