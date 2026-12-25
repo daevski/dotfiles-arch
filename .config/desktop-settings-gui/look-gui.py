@@ -155,6 +155,7 @@ class LookWindow(Gtk.ApplicationWindow):
         self.font_buttons: dict[str, Gtk.FontButton] = {}
         self._wallpaper_pixbuf: GdkPixbuf.Pixbuf | None = None
         self._preview_key: tuple | None = None
+        self._applied_appearance: tuple | None = None
         self._install_preview_css()
 
         root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
@@ -173,12 +174,19 @@ class LookWindow(Gtk.ApplicationWindow):
         buttons.set_border_width(8)
         reset = Gtk.Button(label="Reset Neon Flow")
         reset.connect("clicked", self.on_reset)
+        close_btn = Gtk.Button(label="Close")
+        close_btn.connect("clicked", self.on_close)
         apply_btn = Gtk.Button(label="Apply")
         apply_btn.get_style_context().add_class("suggested-action")
         apply_btn.connect("clicked", self.on_apply)
         buttons.pack_start(reset, False, False, 0)
+        buttons.pack_start(close_btn, False, False, 0)
         buttons.pack_start(apply_btn, False, False, 0)
         root.pack_start(buttons, False, False, 0)
+
+        self._applied_appearance = self._appearance_snapshot()
+        self.connect("delete-event", self.on_delete)
+        self.connect("key-press-event", self.on_key_press)
 
     def _install_preview_css(self) -> None:
         css = Gtk.CssProvider()
@@ -380,6 +388,47 @@ class LookWindow(Gtk.ApplicationWindow):
                 f"{look.family_for(cfg, key)} {look.size_for(cfg, key)}"
             )
 
+    def _appearance_snapshot(self) -> tuple:
+        cfg = self._collect()
+        families = tuple(sorted(cfg["fonts"]["family"].items()))
+        sizes = tuple(sorted((k, int(v)) for k, v in cfg["fonts"]["size"].items()))
+        palette = tuple(sorted(cfg["palette"].items()))
+        return families, sizes, palette
+
+    def _is_dirty(self) -> bool:
+        return self._appearance_snapshot() != self._applied_appearance
+
+    def _confirm_discard(self) -> bool:
+        if not self._is_dirty():
+            return True
+        dialog = Gtk.MessageDialog(
+            transient_for=self,
+            flags=0,
+            message_type=Gtk.MessageType.QUESTION,
+            buttons=Gtk.ButtonsType.NONE,
+            text="Close without applying font and color changes?",
+        )
+        dialog.format_secondary_text(
+            "Wallpaper and audio already took effect. Fonts and colors on this window have not."
+        )
+        dialog.add_button("Keep editing", Gtk.ResponseType.CANCEL)
+        dialog.add_button("Close without applying", Gtk.ResponseType.ACCEPT)
+        response = dialog.run()
+        dialog.destroy()
+        return response == Gtk.ResponseType.ACCEPT
+
+    def on_close(self, *_args) -> None:
+        self.close()
+
+    def on_delete(self, *_args) -> bool:
+        return not self._confirm_discard()
+
+    def on_key_press(self, _widget: Gtk.Widget, event: Gdk.EventKey) -> bool:
+        if event.keyval == Gdk.KEY_Escape:
+            self.close()
+            return True
+        return False
+
     def _collect(self) -> dict:
         cfg = look.load()
         cfg["wallpaper"] = self.cfg["wallpaper"]
@@ -396,10 +445,13 @@ class LookWindow(Gtk.ApplicationWindow):
             cfg["palette"][key] = rgba_to_hex(button.get_rgba())
         return cfg
 
-    def _run_apply(self, cfg: dict, **kwargs) -> None:
+    def _run_apply(self, cfg: dict, **kwargs) -> bool:
         try:
             look.apply(cfg, **kwargs)
             self.cfg = cfg
+            if kwargs.get("fonts") or kwargs.get("colors"):
+                self._applied_appearance = self._appearance_snapshot()
+            return True
         except look.ApplyError as exc:
             dialog = Gtk.MessageDialog(
                 transient_for=self,
@@ -410,6 +462,7 @@ class LookWindow(Gtk.ApplicationWindow):
             )
             dialog.run()
             dialog.destroy()
+            return False
 
     def on_browse(self, _button: Gtk.Button) -> None:
         dialog = Gtk.FileChooserNative.new(
