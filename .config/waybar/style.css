@@ -6,12 +6,12 @@
 
 * {
     font-family: "Syne Mono", "Source Code Pro", monospace;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 #custom-power {
     font-family: "Adwaita Mono", "Source Code Pro", monospace;
-    font-size: 16px;
+    font-size: 17px;
 }
 /* look-managed-end */
 
@@ -50,10 +50,12 @@
     margin: 1px 8px 0;
 }
 
-/* ── Left: power + settings (cyan), then pkgs + config-sync (lime) ─ */
+/* ── Left: power + settings + cpu + mem (cyan), then pkgs (lime) ─── */
 
 #custom-power,
-#custom-look {
+#custom-look,
+#cpu,
+#memory {
     margin: 1px 0 0;
 }
 
@@ -62,12 +64,14 @@
 }
 
 #custom-look {
-    margin-right: 16px;
     font-size: 8px;
 }
 
+#memory {
+    margin-right: 16px;
+}
+
 #custom-look,
-#wireplumber,
 #custom-network {
     font-family: "Font Awesome 7 Free";
     font-weight: 900;
@@ -78,6 +82,10 @@
 #wireplumber:hover,
 #custom-network:hover {
     color: alpha(@nf-text, 0.5);
+}
+
+#custom-network.disconnected {
+    color: alpha(@nf-text, 0.4);
 }
 
 /* ── Left: pkgs + config-sync + proj-sync (joined pill, lime) ────── */
@@ -95,7 +103,7 @@
     padding: 1px 18px 2px 18px;
 }
 
-/* ── Right: window, then cpu + mem + bat + vol + wifi + tray ─────── */
+/* ── Right: window, then vol + wifi + bat + tray ─────────────────── */
 
 #custom-window-name {
     font-style: italic;
@@ -104,11 +112,9 @@
     border-bottom-color: alpha(@nf-purple, 0.45);
 }
 
-#cpu,
-#memory,
-#battery,
 #wireplumber,
 #custom-network,
+#battery,
 #tray {
     margin: 1px 0 0;
 }

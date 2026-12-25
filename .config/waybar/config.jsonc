@@ -9,6 +9,8 @@
     "modules-left": [
         "custom/power",
         "custom/look",
+        "cpu",
+        "memory",
         "custom/updates",
         "custom/config-sync",
         "custom/proj-sync"
@@ -18,11 +20,9 @@
     ],
     "modules-right": [
         "custom/window-name",
-        "cpu",
-        "memory",
-        "battery",
         "wireplumber",
         "custom/network",
+        "battery",
         "tray"
     ],
     "clock": {
@@ -67,8 +67,8 @@
         "tooltip-format": "Battery {capacity}%\nTime: {time}\nPower: {power}W"
     },
     "wireplumber": {
-        "format": "",
-        "format-muted": "",
+        "format": "<span font='Font Awesome 7 Free Bold 8'></span> {volume}%",
+        "format-muted": "<span font='Font Awesome 7 Free Bold 8'></span> {volume}%",
         "tooltip": true,
         "tooltip-format": "Volume {volume}%"
     },

@@ -7,10 +7,11 @@ IFACE=$(ip route get 1.1.1.1 2>/dev/null \
     | awk '{for(i=1;i<=NF;i++) if($i=="dev") {print $(i+1); exit}}')
 
 ICON_WIFI=$'\uf1eb'
+ICON_WIFI_OFF=$'\uf057'
 ICON_ETH=$'\uf796'
 
 if [ -z "$IFACE" ]; then
-    jq -cn --arg text "$ICON_WIFI" \
+    jq -cn --arg text "$ICON_WIFI_OFF" \
         '{text: $text, class: "disconnected", tooltip: "No network connection"}'
     exit 0
 fi

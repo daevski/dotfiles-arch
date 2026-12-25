@@ -503,6 +503,7 @@ class LookWindow(Gtk.ApplicationWindow):
 
     def on_apply(self, _button: Gtk.Button) -> None:
         self._run_apply(self._collect(), wallpaper=False, fonts=True, colors=True)
+        self.present()
 
     def on_reset(self, _button: Gtk.Button) -> None:
         wallpaper = self.cfg["wallpaper"]
@@ -512,6 +513,7 @@ class LookWindow(Gtk.ApplicationWindow):
         for key, button in self.color_buttons.items():
             button.set_rgba(hex_to_rgba(cfg["palette"][key]))
         self._run_apply(cfg, wallpaper=False, fonts=True, colors=True)
+        self.present()
 
 
 class LookApp(Gtk.Application):
