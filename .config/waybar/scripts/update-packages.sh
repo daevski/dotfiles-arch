@@ -30,11 +30,11 @@ run_upgrade() {
         echo
 
         if [ "$1" = "err" ]; then
-            paru -Syu
+            paru -Syu --noconfirm --skipreview
             echo "Done — press enter to close"
             read -r
         else
-            paru -Syu
+            paru -Syu --noconfirm --skipreview
         fi
     ' _ "$mode"
 }
