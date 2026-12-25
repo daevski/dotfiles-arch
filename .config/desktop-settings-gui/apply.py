@@ -85,14 +85,14 @@ DEFAULT_PALETTE = {
 DEFAULT_FONTS = {
     "family": {
         "gtk": "Syne",
-        "waybar": "Syne",
+        "waybar": "Syne Mono",
         "alacritty": "Syne Mono",
         "mako": "Syne",
     },
     "size": {
         "gtk": 11,
-        "waybar": 11,
-        "waybar-power": 16,
+        "waybar": 12,
+        "waybar-power": 17,
         "alacritty": 11,
         "mako": 11,
     },
