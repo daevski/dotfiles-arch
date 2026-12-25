@@ -1,0 +1,36 @@
+# Customization source of truth. The GUI and apply.py write program configs from this file.
+
+wallpaper = "/home/david/Downloads/stunning-anime-girl-with-bright-blue-eyes-7r.jpg"
+
+[fonts.family]
+gtk = "Syne"
+waybar = "Syne Mono"
+alacritty = "Syne Mono"
+mako = "Syne"
+
+[fonts.size]
+gtk = 11
+waybar = 11
+waybar-power = 16
+alacritty = 11
+mako = 11
+
+[palette]
+bg-darkest = "#0d1117"
+bg-dark = "#161b22"
+bg-medium = "#21262d"
+surface = "#30363d"
+border = "#484f58"
+muted = "#6e7681"
+text = "#e6edf3"
+text-secondary = "#7d8590"
+purple = "#bc8cff"
+cyan = "#80c8ff"
+lime = "#c7ff7f"
+blue = "#58a6ff"
+green = "#7ee787"
+yellow = "#f0e68c"
+orange = "#ff9f68"
+pink = "#ff6ec7"
+red = "#ff7b72"
+teal = "#56d4dd"

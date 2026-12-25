@@ -1,6 +1,21 @@
+/* look-managed-start */
+@define-color nf-cyan #80c8ff;
+@define-color nf-purple #bc8cff;
+@define-color nf-lime #c7ff7f;
+@define-color nf-text #e6edf3;
+
 * {
-    font-family: "Syne", "Source Code Pro", monospace;
+    font-family: "Syne Mono", "Source Code Pro", monospace;
     font-size: 11px;
+}
+
+#custom-power {
+    font-family: "Adwaita Mono", "Source Code Pro", monospace;
+    font-size: 16px;
+}
+/* look-managed-end */
+
+* {
     font-weight: 600;
     letter-spacing: 1px;
     min-height: 0;
@@ -10,12 +25,13 @@
 
 #waybar {
     background: rgba(30, 30, 30, 0.4);
-    color: #ffffff;
+    color: @nf-text;
 }
 
 /* ── Shared module styles ────────────────────────────────────────── */
 
 #custom-power,
+#custom-look,
 #custom-workspaces,
 #cpu,
 #memory,
@@ -27,33 +43,40 @@
 #wireplumber,
 #custom-network,
 #tray {
-    color: #ffffff;
-    border-bottom: 2px solid rgba(128, 200, 255, 0.45); /* #80c8ff */
+    color: @nf-text;
+    border-bottom: 2px solid alpha(@nf-cyan, 0.45);
     padding: 0px 12px 2px;
     margin: 1px 8px 0;
 }
 
-/* ── Left: power + cpu + memory (joined pill, cyan) ──────────────── */
+/* ── Left: power + settings (cyan), then pkgs + config-sync (lime) ─ */
 
 #custom-power,
-#custom-workspaces,
-#cpu,
-#memory {
+#custom-look {
     margin: 1px 0 0;
 }
 
 #custom-power {
-    font-family: "Adwaita Mono", "Source Code Pro", monospace;
-    font-size: 16px;
     margin-left: 8px;
 }
 
-#custom-power:hover {
-    color: rgba(255, 255, 255, 0.5);
+#custom-look {
+    margin-right: 16px;
+    font-size: 8px;
 }
 
-#memory {
-    margin-right: 16px;
+#custom-look,
+#wireplumber,
+#custom-network {
+    font-family: "Font Awesome 7 Free";
+    font-weight: 900;
+}
+
+#custom-power:hover,
+#custom-look:hover,
+#wireplumber:hover,
+#custom-network:hover {
+    color: alpha(@nf-text, 0.5);
 }
 
 /* ── Left: pkgs + config-sync (joined pill, lime) ────────────────── */
@@ -61,7 +84,7 @@
 #custom-updates,
 #custom-config-sync {
     margin: 1px 0 0;
-    border-bottom-color: rgba(199, 255, 127, 0.45); /* #c7ff7f */
+    border-bottom-color: alpha(@nf-lime, 0.45);
 }
 
 /* ── Center: clock ───────────────────────────────────────────────── */
@@ -70,15 +93,17 @@
     padding: 1px 18px 2px 18px;
 }
 
-/* ── Right: window, then joined bat + vol + wifi + tray pill ─────── */
+/* ── Right: window, then cpu + mem + bat + vol + wifi + tray ─────── */
 
 #custom-window-name {
     font-style: italic;
-    color: rgba(255, 255, 255, 0.75);
+    color: alpha(@nf-text, 0.75);
     margin-right: 16px;
-    border-bottom-color: rgba(188, 140, 255, 0.45); /* #bc8cff */
+    border-bottom-color: alpha(@nf-purple, 0.45);
 }
 
+#cpu,
+#memory,
 #battery,
 #wireplumber,
 #custom-network,
@@ -89,5 +114,5 @@
 #tray {
     padding: 0px 6px 2px;
     margin-right: 8px;
-    border-bottom-color: rgba(188, 140, 255, 0.45); /* #bc8cff */
+    border-bottom-color: alpha(@nf-purple, 0.45);
 }

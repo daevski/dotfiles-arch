@@ -288,8 +288,8 @@ layout {
 // This line starts waybar, a commonly used bar for Wayland compositors.
 spawn-at-startup "waybar"
 
-// Wallpaper background daemon
-spawn-sh-at-startup "pkill swaybg; swaybg -i /home/david/SynologyDrive/system/wallpapers/anime/digital-art-artwork-women-cityscape-wallpaper-59b0881d51fa2dfbf647a81ff071b6dd.jpg -m fill"
+// Wallpaper background daemon (path lives in ~/.config/desktop-settings-gui/)
+spawn-sh-at-startup "~/.config/desktop-settings-gui/wallpaper.sh"
 
 // Night light / color temperature adjustment
 spawn-at-startup "wlsunset" "-T" "6500" "-t" "4000" "-l" "35.7796" "-L" "-78.6382"

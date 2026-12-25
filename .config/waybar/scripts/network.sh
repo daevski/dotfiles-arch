@@ -6,8 +6,12 @@
 IFACE=$(ip route get 1.1.1.1 2>/dev/null \
     | awk '{for(i=1;i<=NF;i++) if($i=="dev") {print $(i+1); exit}}')
 
+ICON_WIFI=$'\uf1eb'
+ICON_ETH=$'\uf796'
+
 if [ -z "$IFACE" ]; then
-    jq -cn '{text: "net [ disconnected ]", class: "disconnected", tooltip: "No network connection"}'
+    jq -cn --arg text "$ICON_WIFI" \
+        '{text: $text, class: "disconnected", tooltip: "No network connection"}'
     exit 0
 fi
 
@@ -19,18 +23,18 @@ if [ -d "/sys/class/net/$IFACE/wireless" ]; then
     SSID=$(echo "$NM" | cut -d: -f2)
     SIGNAL=$(echo "$NM" | cut -d: -f3)
 
-    TEXT="wifi [ ${SSID:-?} ${SIGNAL:----}% ]"
+    TEXT="$ICON_WIFI"
     TOOLTIP=$(printf 'WiFi: %s\nSignal: %s%%\nIP: %s\nGateway: %s' \
         "${SSID:-unknown}" "${SIGNAL:----}" "${IPCIDR:-none}" "${GATEWAY:-none}")
     CLASS="wifi"
 else
     if [ -n "$IPCIDR" ]; then
-        TEXT="eth [ $IFACE ]"
+        TEXT="$ICON_ETH"
         TOOLTIP=$(printf 'Ethernet: %s\nIP: %s\nGateway: %s' \
             "$IFACE" "${IPCIDR:-none}" "${GATEWAY:-none}")
         CLASS="ethernet"
     else
-        TEXT="eth [ $IFACE (no ip) ]"
+        TEXT="$ICON_ETH"
         TOOLTIP=$(printf 'Ethernet: %s\nNo IP assigned' "$IFACE")
         CLASS="linked"
     fi

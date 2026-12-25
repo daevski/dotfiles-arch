@@ -1,10 +1,12 @@
 # Mako configuration - Neon Flow custom theme
 
 # Appearance
-font=AudioLink Mono 11
+# look-managed-start
+font=Syne 11
 background-color=#161b22
 text-color=#e6edf3
 border-color=#58a6ff
+# look-managed-end
 border-size=1
 border-radius=8
 padding=12
@@ -27,6 +29,7 @@ anchor=top-right
 layer=overlay
 
 # Urgency levels
+# look-managed-urgency-start
 [urgency=low]
 border-color=#484f58
 background-color=#0d1117
@@ -39,3 +42,4 @@ background-color=#161b22
 border-color=#ff7b72
 background-color=#161b22
 default-timeout=0
+# look-managed-urgency-end

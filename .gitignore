@@ -152,6 +152,7 @@ wallpaper.jpg
 .nix-profile
 .obsidian/
 .python_history
+__pycache__/
 .vscode-shared/
 logs/
 result

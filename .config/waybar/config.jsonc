@@ -8,8 +8,7 @@
     "margin-right": 5,
     "modules-left": [
         "custom/power",
-        "cpu",
-        "memory",
+        "custom/look",
         "custom/updates",
         "custom/config-sync"
     ],
@@ -18,6 +17,8 @@
     ],
     "modules-right": [
         "custom/window-name",
+        "cpu",
+        "memory",
         "battery",
         "wireplumber",
         "custom/network",
@@ -41,28 +42,34 @@
         }
     },
     "cpu": {
-        "format": "cpu [ {usage}% ]",
+        "format": "<span font='Font Awesome 7 Free Bold 8'></span> {usage}%",
+        "tooltip": true,
+        "tooltip-format": "CPU {usage}%",
         "on-click": "alacritty --title top -e top -o %CPU"
     },
     "memory": {
-        "format": "mem [ {percentage}% ]",
+        "format": "<span font='Font Awesome 7 Free Bold 8'></span> {percentage}%",
+        "tooltip": true,
+        "tooltip-format": "Memory {percentage}%",
         "on-click": "alacritty --title top -e top -o %MEM"
     },
     "battery": {
-        "format": "bat [ {capacity}% ]",
-        "format-charging": "bat [ {capacity}% ⚡ ]",
-        "format-plugged": "bat [ {capacity}% 🔌 ]",
+        "format": "<span font='Font Awesome 7 Free Bold 8'>{icon}</span> {capacity}%",
+        "format-charging": "<span font='Font Awesome 7 Free Bold 8'></span> {capacity}%",
+        "format-plugged": "<span font='Font Awesome 7 Free Bold 8'></span> {capacity}%",
+        "format-icons": ["", "", "", "", ""],
         "states": {
             "warning": 30,
             "critical": 15
         },
-        "tooltip-format": "Battery: {capacity}%\nTime: {time}\nPower: {power}W"
+        "tooltip": true,
+        "tooltip-format": "Battery {capacity}%\nTime: {time}\nPower: {power}W"
     },
     "wireplumber": {
-        "format": "vol [ {volume}% ]",
-        "format-muted": "vol [ muted ]",
-        "on-click": "~/.config/waybar/scripts/audio-select.sh",
-        "on-click-right": "~/.config/waybar/scripts/audio-input-select.sh"
+        "format": "",
+        "format-muted": "",
+        "tooltip": true,
+        "tooltip-format": "Volume {volume}%"
     },
     "dwl/window": {
         "format": "layout [ {layout} ]",
@@ -94,6 +101,12 @@
         "tooltip": true,
         "tooltip-format": "Power menu",
         "on-click": "~/.config/waybar/scripts/power-menu.sh"
+    },
+    "custom/look": {
+        "format": "",
+        "tooltip": true,
+        "tooltip-format": "Customization: wallpaper, fonts, colors, audio",
+        "on-click": "~/.config/desktop-settings-gui/look-gui.py"
     },
     "custom/window-name": {
         "exec": "~/.config/waybar/scripts/niri-window.sh",
