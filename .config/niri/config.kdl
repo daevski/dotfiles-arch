@@ -457,6 +457,14 @@ window-rule {
     default-window-height { proportion 0.5; }
 }
 
+// gsimplecal - floating popup under the clock
+window-rule {
+    match app-id=r#"^(?i)gsimplecal$"#
+    open-floating true
+    default-column-width {}
+    opacity 1.0
+}
+
 // Teams-for-Linux - full width
 window-rule {
     match app-id=r#"^teams-for-linux$"#
