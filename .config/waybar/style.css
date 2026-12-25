@@ -103,7 +103,7 @@
     padding: 1px 18px 2px 18px;
 }
 
-/* ── Right: window, then vol + wifi + bat + tray ─────────────────── */
+/* ── Right: window, then bat + wifi + vol + tray ─────────────────── */
 
 #custom-window-name {
     font-style: italic;

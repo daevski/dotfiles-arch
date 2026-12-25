@@ -20,9 +20,9 @@
     ],
     "modules-right": [
         "custom/window-name",
-        "wireplumber",
-        "custom/network",
         "battery",
+        "custom/network",
+        "wireplumber",
         "tray"
     ],
     "clock": {
