@@ -1,0 +1,16 @@
+[Unit]
+Description=Apply tracked Thunar view preferences
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionFileIsExecutable=/usr/bin/xfconf-query
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# thunar.xml is gitignored: xfconfd rewrites window geometry and last-view into it.
+# This unit is the source of truth for machines that use the $HOME files repo.
+ExecStart=/usr/bin/xfconf-query -c thunar -p /default-view -n -t string -s ThunarDetailsView
+ExecStart=/usr/bin/xfconf-query -c thunar -p /last-view -n -t string -s ThunarDetailsView
+
+[Install]
+WantedBy=graphical-session.target
