@@ -31,6 +31,7 @@ application/pdf=firefox.desktop
 x-scheme-handler/msteams=teams-for-linux.desktop
 x-scheme-handler/grokbot=grok-bot.desktop
 x-scheme-handler/sand=grok-bot.desktop
+video/vnd.avi=vlc.desktop
 
 [Added Associations]
 application/x-shellscript=code.desktop;
@@ -44,7 +45,7 @@ application/x-x509-ca-cert=code.desktop;
 video/mpeg=vlc.desktop;
 video/webm=vlc.desktop;
 application/json=code.desktop;
-video/vnd.avi=vlc.desktop;com.google.Chrome.desktop;
+video/vnd.avi=vlc.desktop;com.google.Chrome.desktop;firefox.desktop;
 image/jpeg=imv.desktop;imv-dir.desktop;
 x-scheme-handler/http=firefox.desktop;
 x-scheme-handler/https=firefox.desktop;
