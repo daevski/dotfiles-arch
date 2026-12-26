@@ -490,10 +490,16 @@ class LookWindow(Gtk.ApplicationWindow):
         filt.add_pattern("*.png")
         filt.add_pattern("*.webp")
         dialog.add_filter(filt)
-        if dialog.run() != Gtk.ResponseType.ACCEPT:
-            return
-        filename = dialog.get_filename()
-        if not filename:
+        response = Gtk.ResponseType.CANCEL
+        filename = None
+        try:
+            response = dialog.run()
+            if response == Gtk.ResponseType.ACCEPT:
+                filename = dialog.get_filename()
+        finally:
+            dialog.hide()
+            dialog.destroy()
+        if response != Gtk.ResponseType.ACCEPT or not filename:
             return
         self.cfg["wallpaper"] = filename
         self._refresh_preview()
