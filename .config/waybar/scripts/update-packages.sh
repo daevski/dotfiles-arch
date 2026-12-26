@@ -45,4 +45,5 @@ else
     run_upgrade ok
 fi
 
+rm -f /tmp/waybar-pkg-text
 pkill -SIGRTMIN+8 waybar
