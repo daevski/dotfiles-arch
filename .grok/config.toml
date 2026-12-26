@@ -1,0 +1,8 @@
+[skills]
+paths = ["/home/david/code/daevski/ai-skills"]
+
+[marketplace]
+default_skills_installs_purged = true
+
+[ui]
+permission_mode = "always-approve"

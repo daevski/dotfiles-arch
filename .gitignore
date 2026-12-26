@@ -88,7 +88,7 @@ Dropbox/
 .ghcp-appmod/
 .gitconfig
 .gnupg/
-.grok/
+.grok/*
 .grokbot/
 .guard/
 .icons
@@ -179,5 +179,6 @@ trust-home.sh
 
 !.config/qBittorrent/qBittorrent.conf
 !.vscode/argv.json
+!.grok/config.toml
 
 swappy-*
