@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write session look configs from ~/.config/desktop-settings-gui/look.toml and reload."""
+"""Write session settings from ~/.config/desktop-settings-gui/settings.toml and reload."""
 
 from __future__ import annotations
 
@@ -10,9 +10,9 @@ import sys
 import tomllib
 from pathlib import Path
 
-LOOK_DIR = Path.home() / ".config" / "desktop-settings-gui"
-LOOK_TOML = LOOK_DIR / "look.toml"
-WALLPAPER_FILE = LOOK_DIR / "wallpaper"
+SETTINGS_DIR = Path.home() / ".config" / "desktop-settings-gui"
+SETTINGS_TOML = SETTINGS_DIR / "settings.toml"
+WALLPAPER_FILE = SETTINGS_DIR / "wallpaper"
 
 NIRI_CONFIG = Path.home() / ".config" / "niri" / "config.kdl"
 WAYBAR_CSS = Path.home() / ".config" / "waybar" / "style.css"
@@ -54,7 +54,7 @@ FONT_TARGETS = [
     ("alacritty", "Alacritty"),
     ("mako", "Notifications"),
 ]
-OFFSET_KEYS = SIZE_KEYS  # old look.toml [fonts.offsets] migration
+OFFSET_KEYS = SIZE_KEYS  # old [fonts.offsets] migration
 
 DEFAULT_WALLPAPER = (
     "/home/david/SynologyDrive/system/wallpapers/anime/"
@@ -99,15 +99,15 @@ DEFAULT_FONTS = {
 }
 
 MANAGED_RE = re.compile(
-    r"/\* look-managed-start \*/.*?/\* look-managed-end \*/",
+    r"/\* settings-managed-start \*/.*?/\* settings-managed-end \*/",
     re.DOTALL,
 )
 MAKO_APPEARANCE_RE = re.compile(
-    r"# look-managed-start\n.*?# look-managed-end\n",
+    r"# settings-managed-start\n.*?# settings-managed-end\n",
     re.DOTALL,
 )
 MAKO_URGENCY_RE = re.compile(
-    r"# look-managed-urgency-start\n.*?# look-managed-urgency-end\n",
+    r"# settings-managed-urgency-start\n.*?# settings-managed-urgency-end\n",
     re.DOTALL,
 )
 NIRI_GRADIENT_RE = re.compile(
@@ -157,7 +157,7 @@ def dumps(cfg: dict) -> str:
     fonts = cfg["fonts"]
     palette = cfg["palette"]
     lines = [
-        "# Customization source of truth. The GUI and apply.py write program configs from this file.",
+        "# Settings source of truth. The GUI and apply.py write program configs from this file.",
         "",
         f"wallpaper = {toml_str(cfg['wallpaper'])}",
         "",
@@ -211,9 +211,9 @@ def _normalize_fonts(fonts: dict) -> dict:
 
 
 def load() -> dict:
-    if not LOOK_TOML.exists():
+    if not SETTINGS_TOML.exists():
         return defaults()
-    data = tomllib.loads(LOOK_TOML.read_text())
+    data = tomllib.loads(SETTINGS_TOML.read_text())
     cfg = defaults(data.get("wallpaper"))
     cfg["fonts"] = _normalize_fonts(data.get("fonts") or {})
     palette = data.get("palette") or {}
@@ -224,8 +224,8 @@ def load() -> dict:
 
 
 def save(cfg: dict) -> None:
-    LOOK_DIR.mkdir(parents=True, exist_ok=True)
-    LOOK_TOML.write_text(dumps(cfg))
+    SETTINGS_DIR.mkdir(parents=True, exist_ok=True)
+    SETTINGS_TOML.write_text(dumps(cfg))
     WALLPAPER_FILE.write_text(cfg["wallpaper"].rstrip() + "\n")
 
 
@@ -250,8 +250,16 @@ def apply_wallpaper(cfg: dict) -> None:
     if not path.is_file():
         raise ApplyError(f"wallpaper not found: {path}")
     WALLPAPER_FILE.write_text(str(path) + "\n")
-    script = LOOK_DIR / "wallpaper.sh"
-    subprocess.run([str(script)], check=False)
+    script = SETTINGS_DIR / "wallpaper.sh"
+    # wallpaper.sh execs swaybg and is meant to stay running for niri
+    # startup. Do not wait here or the Settings GUI freezes.
+    subprocess.Popen(
+        [str(script)],
+        start_new_session=True,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
 
 
 def apply_gtk(cfg: dict) -> None:
@@ -321,7 +329,7 @@ def waybar_managed_block(cfg: dict) -> str:
     size = size_for(cfg, "waybar")
     power = size_for(cfg, "waybar-power")
     return (
-        "/* look-managed-start */\n"
+        "/* settings-managed-start */\n"
         f"@define-color nf-cyan {p['cyan']};\n"
         f"@define-color nf-purple {p['purple']};\n"
         f"@define-color nf-lime {p['lime']};\n"
@@ -336,7 +344,7 @@ def waybar_managed_block(cfg: dict) -> str:
         '    font-family: "Adwaita Mono", "Source Code Pro", monospace;\n'
         f"    font-size: {power}px;\n"
         "}\n"
-        "/* look-managed-end */"
+        "/* settings-managed-end */"
     )
 
 
@@ -346,7 +354,7 @@ def apply_waybar(cfg: dict) -> None:
     text = WAYBAR_CSS.read_text()
     block = waybar_managed_block(cfg)
     if not MANAGED_RE.search(text):
-        raise ApplyError("waybar style.css is missing the look-managed block")
+        raise ApplyError("waybar style.css is missing the settings-managed block")
     WAYBAR_CSS.write_text(MANAGED_RE.sub(block, text, count=1))
     subprocess.run(["pkill", "-SIGUSR2", "waybar"], check=False)
 
@@ -399,19 +407,19 @@ def mako_appearance_block(cfg: dict) -> str:
     p = cfg["palette"]
     font = f"{family_for(cfg, 'mako')} {size_for(cfg, 'mako')}"
     return (
-        "# look-managed-start\n"
+        "# settings-managed-start\n"
         f"font={font}\n"
         f"background-color={p['bg-dark']}\n"
         f"text-color={p['text']}\n"
         f"border-color={p['blue']}\n"
-        "# look-managed-end\n"
+        "# settings-managed-end\n"
     )
 
 
 def mako_urgency_block(cfg: dict) -> str:
     p = cfg["palette"]
     return (
-        "# look-managed-urgency-start\n"
+        "# settings-managed-urgency-start\n"
         "[urgency=low]\n"
         f"border-color={p['border']}\n"
         f"background-color={p['bg-darkest']}\n"
@@ -424,7 +432,7 @@ def mako_urgency_block(cfg: dict) -> str:
         f"border-color={p['red']}\n"
         f"background-color={p['bg-dark']}\n"
         "default-timeout=0\n"
-        "# look-managed-urgency-end\n"
+        "# settings-managed-urgency-end\n"
     )
 
 
@@ -433,7 +441,7 @@ def apply_mako(cfg: dict) -> None:
         raise ApplyError(f"missing {MAKO_CONFIG}")
     text = MAKO_CONFIG.read_text()
     if not MAKO_APPEARANCE_RE.search(text) or not MAKO_URGENCY_RE.search(text):
-        raise ApplyError("mako config is missing look-managed markers")
+        raise ApplyError("mako config is missing settings-managed markers")
     text = MAKO_APPEARANCE_RE.sub(mako_appearance_block(cfg), text, count=1)
     text = MAKO_URGENCY_RE.sub(mako_urgency_block(cfg), text, count=1)
     MAKO_CONFIG.write_text(text)

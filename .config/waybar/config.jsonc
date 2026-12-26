@@ -8,7 +8,7 @@
     "margin-right": 5,
     "modules-left": [
         "custom/power",
-        "custom/look",
+        "custom/settings",
         "cpu",
         "memory",
         "custom/updates",
@@ -92,11 +92,11 @@
         "tooltip-format": "Power menu",
         "on-click": "~/.config/waybar/scripts/power-menu.sh"
     },
-    "custom/look": {
+    "custom/settings": {
         "format": "",
         "tooltip": true,
-        "tooltip-format": "Customization: wallpaper, fonts, colors, audio",
-        "on-click": "~/.config/desktop-settings-gui/look-gui.py"
+        "tooltip-format": "Settings: wallpaper, fonts, colors, audio",
+        "on-click": "~/.config/desktop-settings-gui/custom-settings.py"
     },
     "custom/window-name": {
         "exec": "~/.config/waybar/scripts/niri-window.sh",

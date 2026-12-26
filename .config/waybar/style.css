@@ -1,4 +1,4 @@
-/* look-managed-start */
+/* settings-managed-start */
 @define-color nf-cyan #80c8ff;
 @define-color nf-purple #bc8cff;
 @define-color nf-lime #c7ff7f;
@@ -13,7 +13,7 @@
     font-family: "Adwaita Mono", "Source Code Pro", monospace;
     font-size: 17px;
 }
-/* look-managed-end */
+/* settings-managed-end */
 
 * {
     font-weight: 600;
@@ -31,7 +31,7 @@
 /* ── Shared module styles ────────────────────────────────────────── */
 
 #custom-power,
-#custom-look,
+#custom-settings,
 #custom-workspaces,
 #cpu,
 #memory,
@@ -53,7 +53,7 @@
 /* ── Left: power + settings + cpu + mem (cyan), then pkgs (lime) ─── */
 
 #custom-power,
-#custom-look,
+#custom-settings,
 #cpu,
 #memory {
     margin: 1px 0 0;
@@ -63,7 +63,7 @@
     margin-left: 8px;
 }
 
-#custom-look {
+#custom-settings {
     font-size: 8px;
 }
 
@@ -71,14 +71,14 @@
     margin-right: 16px;
 }
 
-#custom-look,
+#custom-settings,
 #custom-network {
     font-family: "Font Awesome 7 Free";
     font-weight: 900;
 }
 
 #custom-power:hover,
-#custom-look:hover,
+#custom-settings:hover,
 #wireplumber:hover,
 #custom-network:hover {
     color: alpha(@nf-text, 0.5);

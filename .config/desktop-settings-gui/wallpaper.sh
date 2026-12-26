@@ -1,5 +1,5 @@
 #!/bin/bash
-# Start swaybg from the Look wallpaper path. Niri spawn-sh-at-startup calls this.
+# Start swaybg from the settings wallpaper path. Niri spawn-sh-at-startup calls this.
 set -euo pipefail
 
 file="${XDG_CONFIG_HOME:-$HOME/.config}/desktop-settings-gui/wallpaper"

@@ -1,6 +1,6 @@
-# Customization source of truth. The GUI and apply.py write program configs from this file.
+# Settings source of truth. The GUI and apply.py write program configs from this file.
 
-wallpaper = "/home/david/SynologyDrive/system/wallpapers/anime/wallhaven-1kq1jg.jpg"
+wallpaper = "/home/david/SynologyDrive/system/wallpapers/anime/stunning-anime-girl-with-bright-blue-eyes-7r.jpg"
 
 [fonts.family]
 gtk = "Syne"

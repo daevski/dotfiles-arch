@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Customization window: wallpaper, fonts, colors, and audio devices."""
+"""Settings window: wallpaper, fonts, colors, and audio devices."""
 
 from __future__ import annotations
 
@@ -7,22 +7,22 @@ import subprocess
 import sys
 from pathlib import Path
 
-LOOK_DIR = Path(__file__).resolve().parent
-sys.path.insert(0, str(LOOK_DIR))
+SETTINGS_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(SETTINGS_DIR))
 
 try:
     import gi
 
     gi.require_version("Gtk", "3.0")
     gi.require_version("Gdk", "3.0")
-    from gi.repository import Gdk, GdkPixbuf, Gtk, Pango
+    from gi.repository import Gdk, GdkPixbuf, GLib, Gtk, Pango
 except (ImportError, ValueError, AttributeError):
     msg = "Install python-gobject: pacman -S --needed python-gobject"
     print(f"desktop-settings-gui: PyGObject is missing. {msg}", file=sys.stderr)
-    subprocess.run(["notify-send", "Customization", msg], check=False)
+    subprocess.run(["notify-send", "Settings", msg], check=False)
     raise SystemExit(1)
 
-import apply as look
+import apply as settings
 
 WALLPAPERS = Path.home() / "SynologyDrive" / "system" / "wallpapers"
 PREVIEW_MAX = 1920
@@ -68,7 +68,7 @@ COLOR_LABELS = {
 
 
 def hex_to_rgba(value: str) -> Gdk.RGBA:
-    h = look.norm_hex(value)[1:]
+    h = settings.norm_hex(value)[1:]
     color = Gdk.RGBA()
     color.red = int(h[0:2], 16) / 255
     color.green = int(h[2:4], 16) / 255
@@ -146,11 +146,11 @@ def _tab_box() -> Gtk.Box:
     return box
 
 
-class LookWindow(Gtk.ApplicationWindow):
+class SettingsWindow(Gtk.ApplicationWindow):
     def __init__(self, app: Gtk.Application):
-        super().__init__(application=app, title="Customization")
+        super().__init__(application=app, title="Settings")
         self.set_default_size(460, 620)
-        self.cfg = look.load()
+        self.cfg = settings.load()
         self.color_buttons: dict[str, Gtk.ColorButton] = {}
         self.font_buttons: dict[str, Gtk.FontButton] = {}
         self._wallpaper_pixbuf: GdkPixbuf.Pixbuf | None = None
@@ -191,7 +191,7 @@ class LookWindow(Gtk.ApplicationWindow):
     def _install_preview_css(self) -> None:
         css = Gtk.CssProvider()
         css.load_from_data(
-            b"#look-preview { background-color: #21262d; border: 1px solid #484f58; }"
+            b"#settings-preview { background-color: #21262d; border: 1px solid #484f58; }"
         )
         Gtk.StyleContext.add_provider_for_screen(
             Gdk.Screen.get_default(),
@@ -202,7 +202,7 @@ class LookWindow(Gtk.ApplicationWindow):
     def _wallpaper_tab(self) -> Gtk.Box:
         box = _tab_box()
         backdrop = Gtk.EventBox()
-        backdrop.set_name("look-preview")
+        backdrop.set_name("settings-preview")
         backdrop.set_hexpand(True)
         backdrop.set_vexpand(True)
         backdrop.connect("size-allocate", self._on_preview_allocate)
@@ -230,14 +230,14 @@ class LookWindow(Gtk.ApplicationWindow):
         hint.set_line_wrap(True)
         box.pack_start(hint, False, False, 0)
 
-        for key, title in look.FONT_TARGETS:
+        for key, title in settings.FONT_TARGETS:
             row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
             label = Gtk.Label(label=title, xalign=0)
             label.set_size_request(130, -1)
             button = Gtk.FontButton()
             button.set_show_style(False)
-            family = look.family_for(self.cfg, key)
-            size = look.size_for(self.cfg, key)
+            family = settings.family_for(self.cfg, key)
+            size = settings.size_for(self.cfg, key)
             button.set_font_name(f"{family} {size}")
             button.set_title(title)
             self.font_buttons[key] = button
@@ -345,13 +345,14 @@ class LookWindow(Gtk.ApplicationWindow):
             self._wallpaper_pixbuf = None
             self.preview.clear()
             return
-        pixbuf = GdkPixbuf.Pixbuf.new_from_file(str(path))
-        width = pixbuf.get_width()
-        if width > PREVIEW_MAX:
-            height = max(1, round(pixbuf.get_height() * PREVIEW_MAX / width))
-            pixbuf = pixbuf.scale_simple(
-                PREVIEW_MAX, height, GdkPixbuf.InterpType.BILINEAR
+        try:
+            pixbuf = GdkPixbuf.Pixbuf.new_from_file_at_scale(
+                str(path), PREVIEW_MAX, PREVIEW_MAX, True
             )
+        except GLib.Error:
+            self._wallpaper_pixbuf = None
+            self.preview.clear()
+            return
         self._wallpaper_pixbuf = pixbuf
         alloc = self.preview_backdrop.get_allocation()
         if alloc.width > 32 and alloc.height > 32:
@@ -385,7 +386,7 @@ class LookWindow(Gtk.ApplicationWindow):
     def _sync_font_buttons(self, cfg: dict) -> None:
         for key, button in self.font_buttons.items():
             button.set_font_name(
-                f"{look.family_for(cfg, key)} {look.size_for(cfg, key)}"
+                f"{settings.family_for(cfg, key)} {settings.size_for(cfg, key)}"
             )
 
     def _appearance_snapshot(self) -> tuple:
@@ -430,14 +431,14 @@ class LookWindow(Gtk.ApplicationWindow):
         return False
 
     def _collect(self) -> dict:
-        cfg = look.load()
+        cfg = settings.load()
         cfg["wallpaper"] = self.cfg["wallpaper"]
         for key, button in self.font_buttons.items():
             desc = Pango.FontDescription(button.get_font_name())
-            family = desc.get_family() or look.family_for(self.cfg, key)
+            family = desc.get_family() or settings.family_for(self.cfg, key)
             size = desc.get_size() / Pango.SCALE
             if size <= 0:
-                size = look.size_for(self.cfg, key)
+                size = settings.size_for(self.cfg, key)
             cfg["fonts"]["family"][key] = family
             cfg["fonts"]["size"][key] = int(round(size))
         cfg["fonts"]["size"]["waybar-power"] = cfg["fonts"]["size"]["waybar"] + 5
@@ -447,12 +448,12 @@ class LookWindow(Gtk.ApplicationWindow):
 
     def _run_apply(self, cfg: dict, **kwargs) -> bool:
         try:
-            look.apply(cfg, **kwargs)
+            settings.apply(cfg, **kwargs)
             self.cfg = cfg
             if kwargs.get("fonts") or kwargs.get("colors"):
                 self._applied_appearance = self._appearance_snapshot()
             return True
-        except look.ApplyError as exc:
+        except settings.ApplyError as exc:
             dialog = Gtk.MessageDialog(
                 transient_for=self,
                 flags=0,
@@ -465,13 +466,19 @@ class LookWindow(Gtk.ApplicationWindow):
             return False
 
     def on_browse(self, _button: Gtk.Button) -> None:
-        dialog = Gtk.FileChooserNative.new(
-            "Wallpaper",
-            self,
-            Gtk.FileChooserAction.OPEN,
-            "_Select",
-            "_Cancel",
+        existing = getattr(self, "_wallpaper_dialog", None)
+        if existing is not None:
+            existing.present()
+            return
+        dialog = Gtk.FileChooserDialog(
+            title="Wallpaper",
+            action=Gtk.FileChooserAction.OPEN,
         )
+        dialog.set_transient_for(self)
+        dialog.set_modal(True)
+        dialog.add_button("_Cancel", Gtk.ResponseType.CANCEL)
+        dialog.add_button("_Select", Gtk.ResponseType.ACCEPT)
+        dialog.set_default_response(Gtk.ResponseType.ACCEPT)
         current = Path(self.cfg["wallpaper"])
         if current.parent.is_dir():
             start = current.parent
@@ -490,22 +497,26 @@ class LookWindow(Gtk.ApplicationWindow):
         filt.add_pattern("*.png")
         filt.add_pattern("*.webp")
         dialog.add_filter(filt)
-        response = Gtk.ResponseType.CANCEL
-        filename = None
-        try:
-            response = dialog.run()
-            if response == Gtk.ResponseType.ACCEPT:
-                filename = dialog.get_filename()
-        finally:
-            dialog.hide()
-            dialog.destroy()
+        dialog.connect("response", self._on_wallpaper_response)
+        self._wallpaper_dialog = dialog
+        dialog.show_all()
+
+    def _on_wallpaper_response(self, dialog: Gtk.Dialog, response: int) -> None:
+        filename = dialog.get_filename() if response == Gtk.ResponseType.ACCEPT else None
+        self._wallpaper_dialog = None
+        dialog.hide()
+        dialog.destroy()
         if response != Gtk.ResponseType.ACCEPT or not filename:
             return
+        GLib.idle_add(self._apply_chosen_wallpaper, filename)
+
+    def _apply_chosen_wallpaper(self, filename: str) -> bool:
         self.cfg["wallpaper"] = filename
         self._refresh_preview()
         cfg = self._collect()
         cfg["wallpaper"] = filename
         self._run_apply(cfg, wallpaper=True, fonts=False, colors=False)
+        return False
 
     def on_apply(self, _button: Gtk.Button) -> None:
         self._run_apply(self._collect(), wallpaper=False, fonts=True, colors=True)
@@ -513,7 +524,7 @@ class LookWindow(Gtk.ApplicationWindow):
 
     def on_reset(self, _button: Gtk.Button) -> None:
         wallpaper = self.cfg["wallpaper"]
-        cfg = look.defaults(wallpaper)
+        cfg = settings.defaults(wallpaper)
         self.cfg = cfg
         self._sync_font_buttons(cfg)
         for key, button in self.color_buttons.items():
@@ -522,20 +533,20 @@ class LookWindow(Gtk.ApplicationWindow):
         self.present()
 
 
-class LookApp(Gtk.Application):
+class SettingsApp(Gtk.Application):
     def __init__(self):
-        super().__init__(application_id="dev.daevski.look")
+        super().__init__(application_id="dev.daevski.custom-settings")
 
     def do_activate(self):
         win = self.props.active_window
         if not win:
-            win = LookWindow(self)
+            win = SettingsWindow(self)
             win.show_all()
         win.present()
 
 
 def main() -> int:
-    return LookApp().run(sys.argv)
+    return SettingsApp().run(sys.argv)
 
 
 if __name__ == "__main__":
