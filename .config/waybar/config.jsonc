@@ -12,6 +12,7 @@
         "cpu",
         "memory",
         "custom/updates",
+        "custom/kernel",
         "custom/config-sync",
         "custom/proj-sync"
     ],
@@ -84,6 +85,15 @@
         "tooltip": true,
         "tooltip-format": "Pending package updates",
         "on-click": "~/.config/waybar/scripts/update-packages.sh",
+        "hide-empty-text": true
+    },
+    "custom/kernel": {
+        "exec": "~/.config/waybar/scripts/kernel.sh",
+        "return-type": "json",
+        "interval": 60,
+        "signal": 12,
+        "tooltip": true,
+        "on-click": "~/.config/waybar/scripts/power-menu.sh",
         "hide-empty-text": true
     },
     "custom/power": {

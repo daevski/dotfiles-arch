@@ -47,3 +47,4 @@ fi
 
 rm -f /tmp/waybar-pkg-text
 pkill -SIGRTMIN+8 waybar
+pkill -SIGRTMIN+12 waybar

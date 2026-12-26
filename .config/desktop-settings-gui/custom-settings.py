@@ -48,7 +48,7 @@ MORE_KEYS = (
 COLOR_LABELS = {
     "purple": "Purple (Niri from, window name)",
     "cyan": "Cyan (Niri to, default underline)",
-    "lime": "Lime (pkgs / config-sync)",
+    "lime": "Lime (pkgs / kernel / config-sync)",
     "bg-darkest": "Background darkest",
     "bg-dark": "Background dark",
     "bg-medium": "Background medium",

@@ -37,6 +37,7 @@
 #memory,
 #clock,
 #custom-updates,
+#custom-kernel,
 #custom-config-sync,
 #custom-proj-sync,
 #custom-window-name,
@@ -50,7 +51,7 @@
     margin: 1px 8px 0;
 }
 
-/* ── Left: power + settings + cpu + mem (cyan), then pkgs (lime) ─── */
+/* ── Left: power + settings + cpu + mem (cyan), then pkgs/kernel (lime) ─── */
 
 #custom-power,
 #custom-settings,
@@ -88,13 +89,18 @@
     color: alpha(@nf-text, 0.4);
 }
 
-/* ── Left: pkgs + config-sync + proj-sync (joined pill, lime) ────── */
+/* ── Left: pkgs + kernel + config-sync + proj-sync (joined pill, lime) ────── */
 
 #custom-updates,
+#custom-kernel,
 #custom-config-sync,
 #custom-proj-sync {
     margin: 1px 0 0;
     border-bottom-color: alpha(@nf-lime, 0.45);
+}
+
+#custom-kernel.reboot {
+    border-bottom-color: @nf-lime;
 }
 
 /* ── Center: clock ───────────────────────────────────────────────── */
