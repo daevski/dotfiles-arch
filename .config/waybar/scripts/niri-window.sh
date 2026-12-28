@@ -38,6 +38,14 @@ emit() {
         if [ "$app" = "alacritty" ] && [ "$pid" -gt 0 ]; then
             cmd=$(find_terminal_cmd "$pid")
             label="${app}${cmd:+:$cmd}"
+        elif [ "$app" = "xfreerdp" ] || [ "$app" = "xfreerdp3" ]; then
+            # Forwarded FreeRDP windows share xwayland-satellite's pid, so the
+            # server is the window title FreeRDP sets from /v: ("FreeRDP: <server>").
+            server=$title
+            case $title in
+                "FreeRDP: "*) server=${title#"FreeRDP: "} ;;
+            esac
+            label="${app}${server:+:$server}"
         else
             label="$app"
         fi

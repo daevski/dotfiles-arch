@@ -79,11 +79,10 @@
     },
     "custom/updates": {
         "exec": "~/.config/waybar/scripts/updates.sh",
+        "return-type": "json",
         "interval": 900,
         "signal": 8,
-        "format": "pkgs [ {} ]",
         "tooltip": true,
-        "tooltip-format": "Pending package updates",
         "on-click": "~/.config/waybar/scripts/update-packages.sh",
         "hide-empty-text": true
     },
