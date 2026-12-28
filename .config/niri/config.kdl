@@ -419,6 +419,12 @@ window-rule {
     opacity 0.95
 }
 
+// Satty stays fully opaque so the annotation window is not see-through.
+window-rule {
+    match app-id=r#"^com\.gabm\.satty$"#
+    opacity 1.0
+}
+
 // VS Code - full width
 window-rule {
     match app-id=r#"(?i)^code$"#
@@ -717,9 +723,9 @@ binds {
     // Mod+Space       { switch-layout "next"; }
     // Mod+Shift+Space { switch-layout "prev"; }
 
-    Print { spawn-sh "grim -g \"$(slurp)\" - | satty --filename -"; }
-    Ctrl+Print { screenshot-screen; }
-    Alt+Print { screenshot-window; }
+    Print { spawn-sh "~/.config/niri/screenshot.sh region"; }
+    Ctrl+Print { spawn-sh "~/.config/niri/screenshot.sh screen"; }
+    Alt+Print { spawn-sh "~/.config/niri/screenshot.sh window"; }
 
     // Applications such as remote-desktop clients and software KVM switches may
     // request that niri stops processing the keyboard shortcuts defined here
