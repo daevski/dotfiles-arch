@@ -445,6 +445,12 @@ window-rule {
     default-column-width { proportion 1.0; }
 }
 
+// Chromium - full width
+window-rule {
+    match app-id=r#"^chromium-browser$"#
+    default-column-width { proportion 1.0; }
+}
+
 // Alacritty - half width and half height
 window-rule {
     match app-id=r#"^Alacritty$"#
